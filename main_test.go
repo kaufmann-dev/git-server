@@ -127,6 +127,21 @@ func TestPushAutoCreatesAndClones(t *testing.T) {
 	}
 }
 
+func TestForcePushKeepsReflog(t *testing.T) {
+	e := newTestEnv(t)
+	work := e.workRepo("a.txt", []byte("v1"))
+	old := e.mustGit(work, "rev-parse", "HEAD")
+	e.mustGit(work, "push", "-q", e.url(testToken, "demo.git"), "main")
+
+	e.mustGit(work, "commit", "-q", "--amend", "-m", "rewritten")
+	e.mustGit(work, "push", "-q", "--force", e.url(testToken, "demo.git"), "main")
+
+	reflog := e.mustGit("", "--git-dir", filepath.Join(e.root, "demo.git"), "log", "-g", "--format=%H %gn", "refs/heads/main")
+	if !strings.Contains(reflog, old+" laptop") {
+		t.Fatalf("server reflog lacks overwritten commit %s pushed by laptop:\n%s", old, reflog)
+	}
+}
+
 func TestChunkedPush(t *testing.T) {
 	e := newTestEnv(t)
 	content := make([]byte, 2<<20) // random data does not compress below postBuffer

@@ -96,11 +96,15 @@ func newServer(root string, tokens []token) (*server, error) {
 			Env: []string{
 				"GIT_PROJECT_ROOT=" + root,
 				"GIT_HTTP_EXPORT_ALL=1",
-				"GIT_CONFIG_COUNT=2",
+				"GIT_CONFIG_COUNT=3",
 				"GIT_CONFIG_KEY_0=safe.directory",
 				"GIT_CONFIG_VALUE_0=*",
 				"GIT_CONFIG_KEY_1=uploadpack.allowFilter",
 				"GIT_CONFIG_VALUE_1=true",
+				// Bare repos keep no reflog by default; with one, commits dropped
+				// by a force-push stay recoverable until gc expires them (30 days).
+				"GIT_CONFIG_KEY_2=core.logAllRefUpdates",
+				"GIT_CONFIG_VALUE_2=true",
 			},
 		},
 	}, nil

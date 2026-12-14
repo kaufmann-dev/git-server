@@ -50,6 +50,13 @@ git clone https://git.example.com/myproject.git
 
 - **Long pushes fail after 60 s:** Coolify's Traefik stops reading a request body after 60 s by default. In Coolify → Servers → Proxy, add `--entrypoints.https.transport.respondingTimeouts.readTimeout=600s` to the Traefik command and restart the proxy.
 - **List or delete repos:** in the app's Coolify terminal, run `ls /repos` or `rm -rf /repos/<name>.git`.
+- **Recover from a bad force-push:** the server keeps a reflog for about 30 days, recording which machine pushed what. View it with `git -C /repos/<name>.git log -g --format='%h %gn %gd %s' main`, then push the lost commit back.
+- **Purge rewritten history** (e.g. a leaked secret) right away:
+
+  ```sh
+  git -C /repos/<name>.git reflog expire --expire-unreachable=now --all
+  git -C /repos/<name>.git gc --prune=now
+  ```
 
 ## Development
 
