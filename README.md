@@ -19,15 +19,15 @@ t=$(openssl rand -hex 32); echo "token: $t"; printf %s "$t" | sha256sum | cut -d
 
 ## Coolify Deployment
 
-| Setting            | Value                                                          |
-| ------------------ | -------------------------------------------------------------- |
-| Build Pack         | `Railpack`                                                     |
-| Base Directory     | `/`                                                            |
-| Site type          | Dynamic                                                        |
-| Ports Exposes      | `8080`                                                         |
-| Domains            | `https://git.example.com`, with a DNS A/AAAA record to the VPS |
-| Persistent Storage | Volume mounted at `/repos`                                     |
-| Gzip Compression   | Off (Advanced); packfiles are already compressed               |
+| Setting            | Value                                                           |
+| ------------------ | --------------------------------------------------------------- |
+| Build pack         | `Railpack`                                                      |
+| Output type        | `Web application`                                               |
+| Port               | `8080`                                                          |
+| Base directory     | `/`                                                             |
+| Domains            | `https://git.example.com`, with a DNS A/AAAA record to the VPS  |
+| Persistent Storage | Volume mount at `/repos`                                        |
+| Gzip compression   | `Disabled` (Advanced → Proxy); packfiles are already compressed |
 
 | Variable      | Required | Purpose                                                                         |
 | ------------- | -------- | ------------------------------------------------------------------------------- |
